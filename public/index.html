@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Séléna · Studio de posts Insta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Séléna <span>Studio</span></h1>
+    <p>Des posts Instagram pour « Séléna ~ Captive de la tempête ~ ». Le code calcule, l'IA restitue, l'autrice valide.</p>
+  </header>
+  <main>
+    <form id="form" class="carte">
+      <label>Type de post <select name="type" id="type"></select></label>
+      <label id="lab-cit">Citation <select name="citation" id="citation"></select></label>
+      <label>Mettre en avant <select name="focus">
+        <option>Séléna</option><option>Nick « Nono »</option><option>Maëlys</option><option>Elowen</option><option>Elyra</option><option>NoX</option>
+        <option>l'allée des Saules</option><option>Lunareth</option><option>Harmonia</option><option>Ulvaren</option><option>Nyxhal</option>
+      </select></label>
+      <div class="ligne">
+        <label>Ton <select name="ton"><option value="mysterieux">Mystérieux</option><option value="romantique">Romantique</option><option value="sombre">Sombre</option></select></label>
+        <label>Format <select name="format"><option value="post">Post</option><option value="carrousel">Carrousel</option></select></label>
+      </div>
+      <label>Objectif <select name="objectif"><option>faire découvrir le roman</option><option>donner envie de lire le tome 1</option><option>faire attendre le tome 2</option><option>créer du lien avec les lecteurs</option></select></label>
+      <details><summary>Fiche du roman (modifiable)</summary><textarea id="fiche" rows="12"></textarea><button type="button" id="reset" class="lien">Remettre la fiche d'origine</button></details>
+      <button id="go">⛈️ Générer le post</button>
+    </form>
+    <section id="resultat" class="carte" hidden>
+      <div class="apercu">
+        <canvas id="visuel" width="1080" height="1350"></canvas>
+        <div class="nav" id="nav" hidden><button type="button" id="prev">‹</button><span id="num"></span><button type="button" id="next">›</button></div>
+        <button type="button" id="png">Télécharger l'image</button>
+      </div>
+      <div class="textes">
+        <p class="source" id="source"></p>
+        <h2>Légende</h2>
+        <textarea id="legende" rows="10"></textarea>
+        <p class="tags" id="tags"></p>
+        <button type="button" id="copier">Copier légende + hashtags</button>
+        <h2>Contrôles du code</h2>
+        <ul id="controles"></ul>
+        <h2>Idée de photo</h2>
+        <p id="idee"></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
