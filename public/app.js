@@ -16,14 +16,14 @@ $('form').onsubmit = async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   const d = { ...f, fiche: $('fiche').value, citation: f.type === 'citation' ? CITATIONS[+f.citation] : null };
-  $('go').disabled = true; $('go').textContent = '🌙 La tempête écrit…';
+  $('go').disabled = true; $('go').textContent = '🌬️ La tempête écrit…';
   try {
     if (demo) { await new Promise((r) => setTimeout(r, 900)); post = secours(d); post.controles = verifier(post, d); post.source = 'demo'; }
     else post = await (await fetch('/api/generer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })).json();
     if (post.error) throw new Error(post.error);
     afficher(d);
   } catch (err) { alert('Oups : ' + err.message); }
-  $('go').disabled = false; $('go').textContent = '⛈️ Générer le post';
+  $('go').disabled = false; $('go').textContent = '🏮 Générer le post';
 };
 
 function afficher(d) {
@@ -48,24 +48,33 @@ function lignes(ctx, texte, max) {
   return [...out, l.trim()];
 }
 
-function dessiner() {
+const fond = new Image(); fond.src = 'couverture.jpg';
+const pret = Promise.all([new Promise((r) => { fond.onload = r; fond.onerror = r; }), document.fonts.load('italic 60px "Cormorant Garamond"'), document.fonts.load('700 60px Cinzel')]);
+
+async function dessiner() {
+  await pret;
   const c = $('visuel'), ctx = c.getContext('2d'), W = 1080, H = 1350;
-  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d2558'); g.addColorStop(.6, '#0b1026'); g.addColorStop(1, '#2a1640');
+  ctx.fillStyle = '#1c1d2e'; ctx.fillRect(0, 0, W, H);
+  if (fond.naturalWidth) { // recadrage 4:5 de la couverture, décalé à chaque slide
+    const iw = fond.naturalWidth, ih = fond.naturalHeight, sw = iw * 0.8, sh = sw * H / W, y = ih * 0.17; // sous le titre de la couverture
+    const off = [0.1, 0.45, 0.25, 0.7, 0.0, 0.35][page % 6], sx = [0.1, 0.0, 0.2, 0.05, 0.15, 0.1][page % 6];
+    ctx.drawImage(fond, iw * sx, y + (ih - y - sh) * off, sw, sh, 0, 0, W, H);
+  }
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(28,29,46,.55)'); g.addColorStop(.45, 'rgba(28,29,46,.78)'); g.addColorStop(1, 'rgba(20,20,34,.92)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(207,214,234,.10)'; ctx.lineWidth = 2;
-  for (let i = 0; i < 90; i++) { const x = (i * 137) % W, y = (i * 251) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 30, y + 90); ctx.stroke(); }
-  ctx.fillStyle = '#f2d98b'; ctx.beginPath(); ctx.arc(860, 220, 90, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#18204c'; ctx.beginPath(); ctx.arc(900, 195, 82, 0, Math.PI * 2); ctx.fill();
-  const t = post.pages[page];
-  let size = 76; ctx.font = `italic ${size}px Georgia, serif`;
-  let ls = lignes(ctx, t, 860);
-  while (ls.length > 7 && size > 44) { size -= 6; ctx.font = `italic ${size}px Georgia, serif`; ls = lignes(ctx, t, 860); }
-  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-  const y0 = H / 2 - ((ls.length - 1) * size * 1.3) / 2;
-  ls.forEach((l, i) => ctx.fillText(l, W / 2, y0 + i * size * 1.3));
-  ctx.fillStyle = '#f2d98b'; ctx.fillRect(W / 2 - 60, H - 210, 120, 4);
-  ctx.font = '600 40px Georgia, serif'; ctx.fillText('Séléna', W / 2, H - 140);
-  ctx.font = '28px Georgia, serif'; ctx.fillStyle = '#cfd6ea'; ctx.fillText('~ Captive de la tempête ~ · Justine Combeau', W / 2, H - 92);
+  ctx.strokeStyle = 'rgba(243,238,226,.35)'; ctx.lineWidth = 2; ctx.strokeRect(40, 40, W - 80, H - 80);
+  const t = post.pages[page].replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1');
+  let size = 78, font = (s) => `italic 500 ${s}px "Cormorant Garamond", Georgia, serif`;
+  ctx.font = font(size); let ls = lignes(ctx, t, 840);
+  while (ls.length > 7 && size > 48) { size -= 6; ctx.font = font(size); ls = lignes(ctx, t, 840); }
+  ctx.textAlign = 'center'; ctx.fillStyle = '#f3eee2'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 18;
+  const y0 = H / 2 - 40 - ((ls.length - 1) * size * 1.25) / 2;
+  ls.forEach((l, i) => ctx.fillText(l, W / 2, y0 + i * size * 1.25));
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#f3eee2'; ctx.font = '700 64px Cinzel, Georgia, serif'; ctx.fillText('SÉLÉNA', W / 2, H - 170);
+  ctx.fillStyle = '#c9c1dc'; ctx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif'; ctx.fillText('~ Captive de la tempête ~', W / 2, H - 120);
+  ctx.font = '500 22px Cinzel, Georgia, serif'; ctx.fillText('J U S T I N E   C O M B E A U', W / 2, H - 78);
   const n = post.pages.length; $('nav').hidden = n < 2; $('num').textContent = `${page + 1} / ${n}`;
-  if (n > 1) { ctx.font = '26px system-ui'; ctx.textAlign = 'right'; ctx.fillText(`${page + 1}/${n}`, W - 50, 70); }
+  if (n > 1) { ctx.font = 'italic 30px "Cormorant Garamond", serif'; ctx.textAlign = 'right'; ctx.fillText(`${page + 1}/${n}`, W - 70, 90); }
 }

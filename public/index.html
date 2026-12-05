@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Séléna · Studio de posts Insta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>Séléna <span>Studio</span></h1>
-    <p>Des posts Instagram pour « Séléna ~ Captive de la tempête ~ ». Le code calcule, l'IA restitue, l'autrice valide.</p>
+    <h1>Séléna</h1>
+    <p class="sous">~ Studio de posts ~</p>
+    <p>Des posts Instagram pour « Séléna ~ Captive de la tempête ~ ».<br>Le code calcule, l'IA restitue, l'autrice valide.</p>
   </header>
   <main>
     <form id="form" class="carte">
@@ -25,7 +28,7 @@
       </div>
       <label>Objectif <select name="objectif"><option>faire découvrir le roman</option><option>donner envie de lire le tome 1</option><option>faire attendre le tome 2</option><option>créer du lien avec les lecteurs</option></select></label>
       <details><summary>Fiche du roman (modifiable)</summary><textarea id="fiche" rows="12"></textarea><button type="button" id="reset" class="lien">Remettre la fiche d'origine</button></details>
-      <button id="go">⛈️ Générer le post</button>
+      <button id="go">🏮 Générer le post</button>
     </form>
     <section id="resultat" class="carte" hidden>
       <div class="apercu">
