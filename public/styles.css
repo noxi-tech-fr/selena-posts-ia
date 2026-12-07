@@ -1,8 +1,9 @@
 /* DA de la couverture : nuit d'orage indigo, argent, crème des lanternes, feuilles de saule. */
 :root { --nuit: #1c1d2e; --orage: #2b2c42; --lavande: #8c7fae; --argent: #d9d6e3; --creme: #f3eee2; --saule: #a3ad72; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; font: 19px/1.5 "Cormorant Garamond", Georgia, serif; color: var(--argent); min-height: 100vh;
-  background: linear-gradient(180deg, rgba(28,29,46,.72), rgba(28,29,46,.96) 55%), url(couverture.jpg) center 75% / cover fixed var(--nuit); }
+  background: linear-gradient(180deg, rgba(28,29,46,.72), rgba(28,29,46,.96) 55%), url(fond.jpg) center top / cover fixed var(--nuit); }
 header { text-align: center; padding: 34px 16px 4px; }
 h1 { font: 700 3.4rem Cinzel, Georgia, serif; margin: 0; color: var(--creme); letter-spacing: .06em; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
 .sous { font-style: italic; font-size: 1.4rem; margin: -6px auto 6px !important; color: #c9c1dc; }
